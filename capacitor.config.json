@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.alertaapp.mobile",
+  "appName": "ALERTA APP",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
