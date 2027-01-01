@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -27,22 +28,36 @@ footer{text-align:center;padding:20px;color:#777;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>🚨 ALERTA APP</h1><p>Segurança e proteção em primeiro lugar</p></header>
+<header>
+<h1>🚨 ALERTA APP</h1>
+<p>Segurança e proteção em primeiro lugar</p>
+</header>
+
 <main>
 <section class="card">
 <h2>👤 Cadastro do motorista</h2>
-<label>Nome completo</label><input id="motorista" placeholder="Nome do motorista">
-<label>Telefone</label><input id="telefone" placeholder="Telefone de contato">
-<label>Placa do veículo</label><input id="placa" placeholder="ABC1D23">
-<label>Modelo do veículo</label><input id="veiculo" placeholder="Modelo do veículo">
-<button class="primary" onclick="salvar()">Salvar cadastro</button><p id="cadastroStatus"></p>
+<label>Nome completo</label>
+<input id="motorista" placeholder="Nome do motorista">
+<label>Telefone</label>
+<input id="telefone" type="tel" placeholder="Telefone de contato">
+<label>Placa do veículo</label>
+<input id="placa" placeholder="ABC1D23">
+<label>Modelo do veículo</label>
+<input id="veiculo" placeholder="Modelo do veículo">
+<button class="primary" onclick="salvar()">Salvar cadastro</button>
+<p id="cadastroStatus"></p>
 </section>
+
 <section class="card">
 <h2>🧍 Cadastro do passageiro</h2>
-<label>Nome do passageiro</label><input id="passageiro" placeholder="Nome completo">
-<label>Telefone</label><input id="telefonePassageiro" placeholder="Telefone">
-<button class="primary" onclick="salvarPassageiro()">Salvar passageiro</button><p id="passageiroStatus"></p>
+<label>Nome do passageiro</label>
+<input id="passageiro" placeholder="Nome completo">
+<label>Telefone</label>
+<input id="telefonePassageiro" type="tel" placeholder="Telefone">
+<button class="primary" onclick="salvarPassageiro()">Salvar passageiro</button>
+<p id="passageiroStatus"></p>
 </section>
+
 <section class="card">
 <h2>🛡️ Painel de segurança</h2>
 <p><b>Motorista:</b> <span id="nomePainel">Não cadastrado</span></p>
@@ -52,26 +67,65 @@ footer{text-align:center;padding:20px;color:#777;font-size:12px}
 <p id="status">Sistema pronto para demonstração.</p>
 <small>O botão SOS registra uma ocorrência apenas neste aparelho. Não envia pedidos de socorro.</small>
 </section>
+
 <section class="card">
 <h2>📋 Histórico de ocorrências</h2>
 <div id="historico">Nenhuma ocorrência registrada.</div>
 <button class="secondary" onclick="limparHistorico()">Limpar histórico</button>
 </section>
 </main>
-<footer>ALERTA APP • Versão 0.2 • Segurança e proteção</footer>
+
+<footer>ALERTA APP • Versão 0.3 • Segurança e proteção</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function salvar(){
- const dados={motorista:document.getElementById("motorista").value,telefone:document.getElementById("telefone").value,placa:document.getElementById("placa").value,veiculo:document.getElementById("veiculo").value};
- if(!dados.motorista||!dados.placa){alert("Informe pelo menos o nome e a placa.");return;}
- localStorage.setItem("alertaMotorista",JSON.stringify(dados));atualizar();
- document.getElementById("cadastroStatus").textContent="Cadastro salvo!";
+const SUPABASE_URL = "https://encsnzmzevezjhuugquo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DDq1ZizLv4qAwF7QuXr9LQ_adsjnF0q";
+const banco = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function salvar(){
+ const dados = {
+  nome_completo:document.getElementById("motorista").value.trim(),
+  telefone:document.getElementById("telefone").value.trim(),
+  placa:document.getElementById("placa").value.trim().toUpperCase(),
+  modelo_veiculo:document.getElementById("veiculo").value.trim()
+ };
+
+ const mensagem = document.getElementById("cadastroStatus");
+
+ if(!dados.nome_completo || !dados.telefone || !dados.placa || !dados.modelo_veiculo){
+  mensagem.textContent="Preencha todos os campos do motorista.";
+  return;
+ }
+
+ mensagem.textContent="Enviando cadastro...";
+ try{
+  const {error} = await banco.from("motoristas").insert([dados]);
+  if(error) throw error;
+
+  localStorage.setItem("alertaMotorista",JSON.stringify({
+   motorista:dados.nome_completo,
+   telefone:dados.telefone,
+   placa:dados.placa,
+   veiculo:dados.modelo_veiculo
+  }));
+
+  atualizar();
+  mensagem.textContent="Cadastro enviado com sucesso!";
+ }catch(error){
+  console.error(error);
+  mensagem.textContent="Não foi possível enviar. Verifique sua conexão e tente novamente.";
+ }
 }
+
 function salvarPassageiro(){
- const nome=document.getElementById("passageiro").value,telefone=document.getElementById("telefonePassageiro").value;
+ const nome=document.getElementById("passageiro").value.trim();
+ const telefone=document.getElementById("telefonePassageiro").value.trim();
  if(!nome){alert("Informe o nome do passageiro.");return;}
  localStorage.setItem("alertaPassageiro",JSON.stringify({nome,telefone}));
- document.getElementById("passageiroStatus").textContent="Passageiro salvo!";
+ document.getElementById("passageiroStatus").textContent="Passageiro salvo neste aparelho.";
 }
+
 function atualizar(){
  const dados=JSON.parse(localStorage.getItem("alertaMotorista")||"{}");
  document.getElementById("nomePainel").textContent=dados.motorista||"Não cadastrado";
@@ -82,23 +136,38 @@ function atualizar(){
  document.getElementById("placa").value=dados.placa||"";
  document.getElementById("veiculo").value=dados.veiculo||"";
 }
+
 function emergencia(){
  if(!confirm("Deseja registrar uma ocorrência de emergência?"))return;
  const ocorrencias=JSON.parse(localStorage.getItem("alertaHistorico")||"[]");
  ocorrencias.unshift({data:new Date().toLocaleString("pt-BR"),tipo:"Botão SOS acionado"});
  localStorage.setItem("alertaHistorico",JSON.stringify(ocorrencias));
- document.getElementById("status").textContent="Ocorrência registrada neste aparelho.";mostrarHistorico();
+ document.getElementById("status").textContent="Ocorrência registrada neste aparelho.";
+ mostrarHistorico();
 }
+
 function mostrarHistorico(){
- const lista=JSON.parse(localStorage.getItem("alertaHistorico")||"[]"),area=document.getElementById("historico");
+ const lista=JSON.parse(localStorage.getItem("alertaHistorico")||"[]");
+ const area=document.getElementById("historico");
  if(!lista.length){area.textContent="Nenhuma ocorrência registrada.";return;}
  area.innerHTML="";
- lista.forEach(item=>{const div=document.createElement("div");div.className="item";div.textContent="🚨 "+item.tipo+" — "+item.data;area.appendChild(div);});
+ lista.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent="🚨 "+item.tipo+" — "+item.data;
+  area.appendChild(div);
+ });
 }
+
 function limparHistorico(){
- if(confirm("Deseja apagar o histórico?")){localStorage.removeItem("alertaHistorico");mostrarHistorico();}
+ if(confirm("Deseja apagar o histórico?")){
+  localStorage.removeItem("alertaHistorico");
+  mostrarHistorico();
+ }
 }
-atualizar();mostrarHistorico();
+
+atualizar();
+mostrarHistorico();
 </script>
 </body>
 </html>
