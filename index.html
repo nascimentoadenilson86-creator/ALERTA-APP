@@ -1,142 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a71930">
 <title>ALERTA APP</title>
 <style>
-:root{--bg:#0b1220;--panel:#151f30;--panel2:#1b2940;--text:#f5f7fb;--muted:#aab6c8;--red:#ef4444;--red2:#b91c1c;--green:#22c55e;--line:#2b3a52;--blue:#60a5fa}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101827,#080d17);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:22px 18px 14px;max-width:760px;margin:auto;display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:14px;background:#7f1d1d;display:grid;place-items:center;font-size:25px}
-h1{font-size:21px;margin:0;letter-spacing:.5px}header small{color:var(--muted)}
-main{max-width:760px;margin:auto;padding:8px 16px 42px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 10px 30px #0002}
-h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-label{display:block;color:#dce5f2;font-size:13px;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #3b4b64;background:#0d1727;color:white;font:inherit;outline:none}
-button{border:0;border-radius:12px;padding:14px 16px;font:700 15px system-ui;cursor:pointer}
-.primary{background:var(--red);color:white;width:100%;margin-top:14px}.secondary{background:#26364d;color:white}.danger{background:#991b1b;color:white}.outline{border:1px solid #51627b;background:transparent;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.role{padding:17px 10px;background:var(--panel2);color:white;border:1px solid var(--line);border-radius:14px}.role strong{display:block;margin-top:8px}.role.active{border:2px solid var(--blue);background:#1c3552}
-.hidden{display:none!important}.status{display:inline-block;border-radius:99px;padding:5px 10px;background:#173b2b;color:#86efac;font-size:12px;font-weight:700}
-.alertbox{border:1px solid #7f1d1d;background:#32151c;border-radius:15px;padding:15px}.alertbox h3{color:#fca5a5;margin:0 0 8px}
-.alertbtn{height:150px;width:150px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff7777,#dc2626 60%,#991b1b);border:7px solid #5b1820;color:white;font-size:18px;box-shadow:0 0 0 9px #ef444422,0 12px 30px #0008;display:block;margin:20px auto}
-.alertbtn:active{transform:scale(.97)}.notice{padding:12px;border-radius:12px;background:#17283a;border:1px solid #29435e;margin:9px 0;font-size:14px}
-.notice.urgent{background:#32151c;border-color:#8b2632}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{font-size:11px;color:#fecaca;background:#571d27;padding:4px 8px;border-radius:20px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}nav button{flex:1;min-width:110px}.foot{font-size:11px;color:#8997aa;text-align:center;margin:22px 5px}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:15px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#222}
+header{background:#a71930;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+main{max-width:600px;margin:auto;padding:15px}
+.card{background:white;padding:18px;border-radius:13px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+h2{font-size:19px;margin-top:0;color:#a71930}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;border:0;border-radius:9px;padding:14px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+.primary{background:#a71930;color:white}
+.secondary{background:#e9e9e9;color:#222}
+.emergency{background:#d00000;color:white;font-size:24px;padding:25px;border-radius:50%;width:190px;height:190px;display:block;margin:20px auto;border:7px solid #ffb5b5}
+small{color:#666}
+#status{font-weight:bold;text-align:center}
+.item{border-bottom:1px solid #eee;padding:12px 0}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
 </style>
 </head>
 <body>
-<header><div class="logo">🛡️</div><div><h1>ALERTA APP</h1><small>Segurança conectada para motoristas e passageiros</small></div></header>
+<header><h1>🚨 ALERTA APP</h1><p>Segurança e proteção em primeiro lugar</p></header>
 <main>
-<section id="welcome" class="card">
-<h2>Bem-vindo à rede de proteção</h2>
-<p class="muted">Escolha como deseja acessar. Nesta primeira versão, os dados ficam salvos apenas neste aparelho e os alertas são demonstrações locais.</p>
-<div class="grid">
-<button class="role" onclick="chooseRole('driver')">🚘<strong>Sou motorista</strong><span class="muted">Cadastro do veículo e alerta</span></button>
-<button class="role" onclick="chooseRole('passenger')">🧍<strong>Sou passageiro</strong><span class="muted">Receber avisos de segurança</span></button>
-</div>
+<section class="card">
+<h2>👤 Cadastro do motorista</h2>
+<label>Nome completo</label><input id="motorista" placeholder="Nome do motorista">
+<label>Telefone</label><input id="telefone" placeholder="Telefone de contato">
+<label>Placa do veículo</label><input id="placa" placeholder="ABC1D23">
+<label>Modelo do veículo</label><input id="veiculo" placeholder="Modelo do veículo">
+<button class="primary" onclick="salvar()">Salvar cadastro</button><p id="cadastroStatus"></p>
 </section>
-
-<section id="driverSetup" class="card hidden">
-<div class="row"><h2>Cadastro do motorista</h2><span class="status">Motorista</span></div>
-<p class="muted">Preencha os dados para identificar o veículo em um alerta de demonstração.</p>
-<label>Nome do motorista</label><input id="dName" autocomplete="name" placeholder="Nome completo">
-<label>Modelo do veículo</label><input id="dModel" placeholder="Ex.: Fiat Argo">
-<label>Cor do veículo</label><input id="dColor" placeholder="Ex.: prata">
-<label>Placa</label><input id="dPlate" placeholder="ABC1D23" maxlength="8" style="text-transform:uppercase">
-<label>Empresa/plataforma (opcional)</label><input id="dCompany" placeholder="Ex.: Uber, 99 ou independente">
-<label>Frase de emergência (demonstração)</label><input id="dPhrase" value="preciso de ajuda agora">
-<p class="muted">A frase será configurada para a futura integração de reconhecimento de voz. Nesta versão, use o botão de emergência para testar.</p>
-<button class="primary" onclick="saveDriver()">Salvar cadastro e abrir painel</button>
+<section class="card">
+<h2>🧍 Cadastro do passageiro</h2>
+<label>Nome do passageiro</label><input id="passageiro" placeholder="Nome completo">
+<label>Telefone</label><input id="telefonePassageiro" placeholder="Telefone">
+<button class="primary" onclick="salvarPassageiro()">Salvar passageiro</button><p id="passageiroStatus"></p>
 </section>
-
-<section id="passengerSetup" class="card hidden">
-<div class="row"><h2>Cadastro do passageiro</h2><span class="status">Passageiro</span></div>
-<label>Seu nome</label><input id="pName" placeholder="Como deseja ser identificado">
-<label>Telefone (opcional)</label><input id="pPhone" inputmode="tel" placeholder="DDD + número">
-<label>Empresa/plataforma que utiliza (opcional)</label><input id="pCompany" placeholder="Uber, 99 ou outra">
-<button class="primary" onclick="savePassenger()">Salvar cadastro e abrir painel</button>
+<section class="card">
+<h2>🛡️ Painel de segurança</h2>
+<p><b>Motorista:</b> <span id="nomePainel">Não cadastrado</span></p>
+<p><b>Veículo:</b> <span id="carroPainel">Não cadastrado</span></p>
+<p><b>Placa:</b> <span id="placaPainel">Não cadastrada</span></p>
+<button class="emergency" onclick="emergencia()">🚨<br>SOS</button>
+<p id="status">Sistema pronto para demonstração.</p>
+<small>O botão SOS registra uma ocorrência apenas neste aparelho. Não envia pedidos de socorro.</small>
 </section>
-
-<section id="driverPanel" class="hidden">
-<div class="card">
-<div class="row"><h2>Painel do motorista</h2><span class="status">Cadastro salvo</span></div>
-<div id="driverSummary" class="notice"></div>
-<p class="muted">Em uma situação de perigo, o objetivo é permitir um acionamento discreto. O botão abaixo simula o disparo e registra o alerta neste aparelho.</p>
-<button class="alertbtn" onclick="triggerAlert()">🚨<br>ACIONAR<br>SOCORRO</button>
-<p class="muted" style="text-align:center">Botão de teste — não contata polícia, empresa ou outros celulares.</p>
-<button class="secondary" style="width:100%" onclick="editDriver()">Editar cadastro</button>
-</div>
-<div class="card"><h2>Orientações rápidas</h2><p class="muted">Se estiver em perigo, priorize sua segurança. Não confronte suspeitos nem tente usar o aparelho se isso aumentar o risco. Quando possível, ligue 190.</p></div>
+<section class="card">
+<h2>📋 Histórico de ocorrências</h2>
+<div id="historico">Nenhuma ocorrência registrada.</div>
+<button class="secondary" onclick="limparHistorico()">Limpar histórico</button>
 </section>
-
-<section id="passengerPanel" class="hidden">
-<div class="card">
-<div class="row"><h2>Painel do passageiro</h2><span class="status">Proteção ativa*</span></div>
-<p class="muted">Avisos de demonstração que forem criados neste aparelho aparecerão abaixo. A recepção real de alertas exige servidor e notificações push.</p>
-<div id="passengerNotices"><div class="notice">Ainda não há alertas neste aparelho.</div></div>
-</div>
-</section>
-
-<section id="alertResult" class="card hidden">
-<div class="alertbox">
-<h3>🚨 ALERTA DE EMERGÊNCIA — TESTE</h3>
-<p>Um motorista pode estar em situação de perigo.</p>
-<div id="alertDetails"></div>
-<hr>
-<strong>Orientação ao passageiro:</strong>
-<p class="muted">Não embarque no veículo. Não tente abordar ou procurar o motorista. Em caso de emergência, acione as autoridades pelo 190.</p>
-</div>
-<button class="secondary" style="width:100%;margin-top:12px" onclick="dismissAlert()">Fechar demonstração</button>
-</section>
-
-<nav id="mainNav" class="hidden">
-<button class="secondary" onclick="showPanel()">Meu painel</button>
-<button class="secondary" onclick="showHistory()">Histórico</button>
-<button class="outline" onclick="logout()">Sair</button>
-</nav>
-<section id="history" class="card hidden"><h2>Histórico neste aparelho</h2><div id="historyList" class="muted">Nenhum alerta registrado.</div></section>
-<p class="foot">ALERTA APP • Protótipo inicial 0.1<br>Não é um serviço de emergência operacional.</p>
 </main>
+<footer>ALERTA APP • Versão 0.2 • Segurança e proteção</footer>
 <script>
-const $=id=>document.getElementById(id);
-let role=localStorage.getItem('aa_role')||'';
-let driver=JSON.parse(localStorage.getItem('aa_driver')||'null');
-let passenger=JSON.parse(localStorage.getItem('aa_passenger')||'null');
-let alerts=JSON.parse(localStorage.getItem('aa_alerts')||'[]');
-function hideAll(){['welcome','driverSetup','passengerSetup','driverPanel','passengerPanel','alertResult','history'].forEach(id=>$(id).classList.add('hidden'));}
-function chooseRole(r){role=r;hideAll();$(r==='driver'?'driverSetup':'passengerSetup').classList.remove('hidden');$('mainNav').classList.add('hidden');}
-function saveDriver(){
- const data={name:$('dName').value.trim(),model:$('dModel').value.trim(),color:$('dColor').value.trim(),plate:$('dPlate').value.trim().toUpperCase(),company:$('dCompany').value.trim(),phrase:$('dPhrase').value.trim()};
- if(!data.name||!data.model||!data.color||!data.plate){alert('Preencha nome, modelo, cor e placa.');return;}
- driver=data;localStorage.setItem('aa_driver',JSON.stringify(driver));localStorage.setItem('aa_role','driver');role='driver';showPanel();
+function salvar(){
+ const dados={motorista:document.getElementById("motorista").value,telefone:document.getElementById("telefone").value,placa:document.getElementById("placa").value,veiculo:document.getElementById("veiculo").value};
+ if(!dados.motorista||!dados.placa){alert("Informe pelo menos o nome e a placa.");return;}
+ localStorage.setItem("alertaMotorista",JSON.stringify(dados));atualizar();
+ document.getElementById("cadastroStatus").textContent="Cadastro salvo!";
 }
-function savePassenger(){
- const data={name:$('pName').value.trim(),phone:$('pPhone').value.trim(),company:$('pCompany').value.trim()};
- if(!data.name){alert('Informe seu nome.');return;}
- passenger=data;localStorage.setItem('aa_passenger',JSON.stringify(passenger));localStorage.setItem('aa_role','passenger');role='passenger';showPanel();
+function salvarPassageiro(){
+ const nome=document.getElementById("passageiro").value,telefone=document.getElementById("telefonePassageiro").value;
+ if(!nome){alert("Informe o nome do passageiro.");return;}
+ localStorage.setItem("alertaPassageiro",JSON.stringify({nome,telefone}));
+ document.getElementById("passageiroStatus").textContent="Passageiro salvo!";
 }
-function showPanel(){hideAll();$('mainNav').classList.remove('hidden');if(role==='driver'&&driver){$('driverPanel').classList.remove('hidden');$('driverSummary').innerHTML='<strong>'+esc(driver.name)+'</strong><br>'+esc(driver.model)+' • '+esc(driver.color)+' • '+esc(driver.plate)+(driver.company?'<br>'+esc(driver.company):'');}else if(role==='passenger'&&passenger){$('passengerPanel').classList.remove('hidden');renderNotices();}else{$('welcome').classList.remove('hidden');$('mainNav').classList.add('hidden');}}
-function triggerAlert(){
- if(!driver)return;
- const a={id:Date.now(),date:new Date().toLocaleString('pt-BR'),driver:driver.name,model:driver.model,color:driver.color,plate:driver.plate,company:driver.company,status:'TESTE LOCAL'};
- alerts.unshift(a);localStorage.setItem('aa_alerts',JSON.stringify(alerts));
- $('alertDetails').innerHTML='<p><strong>Motorista:</strong> '+esc(a.driver)+'</p><p><strong>Veículo:</strong> '+esc(a.model)+'</p><p><strong>Cor:</strong> '+esc(a.color)+'</p><p><strong>Placa:</strong> '+esc(a.plate)+'</p><p><strong>Empresa:</strong> '+esc(a.company||'Não informada')+'</p><p><strong>Horário:</strong> '+esc(a.date)+'</p>';
- hideAll();$('alertResult').classList.remove('hidden');$('mainNav').classList.remove('hidden');
+function atualizar(){
+ const dados=JSON.parse(localStorage.getItem("alertaMotorista")||"{}");
+ document.getElementById("nomePainel").textContent=dados.motorista||"Não cadastrado";
+ document.getElementById("carroPainel").textContent=dados.veiculo||"Não cadastrado";
+ document.getElementById("placaPainel").textContent=dados.placa||"Não cadastrada";
+ document.getElementById("motorista").value=dados.motorista||"";
+ document.getElementById("telefone").value=dados.telefone||"";
+ document.getElementById("placa").value=dados.placa||"";
+ document.getElementById("veiculo").value=dados.veiculo||"";
 }
-function dismissAlert(){showPanel();}
-function renderNotices(){let el=$('passengerNotices');el.innerHTML=alerts.length?alerts.map(a=>'<div class="notice urgent"><div class="row"><strong>🚨 Alerta de teste</strong><span class="pill">DEMO</span></div><p>Motorista: '+esc(a.driver)+'</p><p>Veículo: '+esc(a.model)+' • '+esc(a.color)+' • '+esc(a.plate)+'</p><small>'+esc(a.date)+'</small><p class="muted">Não embarque. Não tente abordar o veículo. Em emergência, ligue 190.</p></div>').join(''):'<div class="notice">Ainda não há alertas neste aparelho.</div>';}
-function showHistory(){hideAll();$('mainNav').classList.remove('hidden');$('history').classList.remove('hidden');$('historyList').innerHTML=alerts.length?alerts.map(a=>'<div class="notice"><strong>'+esc(a.driver)+'</strong><br>'+esc(a.model)+' • '+esc(a.plate)+'<br>'+esc(a.date)+' <span class="pill">TESTE</span></div>').join(''):'Nenhum alerta registrado.';}
-function editDriver(){chooseRole('driver');if(driver){$('dName').value=driver.name;$('dModel').value=driver.model;$('dColor').value=driver.color;$('dPlate').value=driver.plate;$('dCompany').value=driver.company;$('dPhrase').value=driver.phrase;}}
-function logout(){role='';localStorage.removeItem('aa_role');hideAll();$('mainNav').classList.add('hidden');$('welcome').classList.remove('hidden');}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-if(role==='driver'&&driver)showPanel();else if(role==='passenger'&&passenger)showPanel();else{$('welcome').classList.remove('hidden');}
+function emergencia(){
+ if(!confirm("Deseja registrar uma ocorrência de emergência?"))return;
+ const ocorrencias=JSON.parse(localStorage.getItem("alertaHistorico")||"[]");
+ ocorrencias.unshift({data:new Date().toLocaleString("pt-BR"),tipo:"Botão SOS acionado"});
+ localStorage.setItem("alertaHistorico",JSON.stringify(ocorrencias));
+ document.getElementById("status").textContent="Ocorrência registrada neste aparelho.";mostrarHistorico();
+}
+function mostrarHistorico(){
+ const lista=JSON.parse(localStorage.getItem("alertaHistorico")||"[]"),area=document.getElementById("historico");
+ if(!lista.length){area.textContent="Nenhuma ocorrência registrada.";return;}
+ area.innerHTML="";
+ lista.forEach(item=>{const div=document.createElement("div");div.className="item";div.textContent="🚨 "+item.tipo+" — "+item.data;area.appendChild(div);});
+}
+function limparHistorico(){
+ if(confirm("Deseja apagar o histórico?")){localStorage.removeItem("alertaHistorico");mostrarHistorico();}
+}
+atualizar();mostrarHistorico();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
-</body></html>
+</body>
+</html>
