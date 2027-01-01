@@ -1,8 +1,10 @@
 name: Gerar APK Android - ALERTA APP
+
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
     paths:
       - 'www/**'
       - 'package.json'
@@ -12,32 +14,38 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar código
         uses: actions/checkout@v4
-      - name: Configurar Node
+
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Preparar Android
+        run: |
+          npm install @capacitor/android
+          npx cap sync android
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - name: Instalar dependências
-        run: npm install
-      - name: Criar projeto Android
-        run: npx cap add android
-      - name: Sincronizar aplicativo
-        run: npx cap sync android
-      - name: Gerar APK de teste
-        working-directory: android
+
+      - name: Gerar APK
         run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-      - name: Disponibilizar APK
+
+      - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: ALERTA-APP-APK-debug
+          name: ALERTA-APP
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
